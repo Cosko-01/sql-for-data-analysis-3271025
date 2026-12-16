@@ -7,21 +7,54 @@ If you’re looking to get Structured Query Language into your application devel
 
 This course is integrated with GitHub Codespaces, an instant cloud developer environment that offers all the functionality of your favorite IDE without the need for any local machine setup. With GitHub Codespaces, you can get hands-on practice from any machine, at any time—all while using a tool that you’ll likely encounter in the workplace. Check out both Codespaces videos to learn how to get started.
 
-_See the readme file in the main branch for updated instructions and information._
 ## Instructions
-This repository has folders for each of the videos in the course. Each folder corresponds to a chapter and the sample file mentioned in the videos. 
+This repository has folders for each of the videos in the course. Each folder corresponds to a chapter and the sample file mentioned in the videos.
 
+## Setup
+### 1. Open the environment (GitHub Codespaces, recommended)
+1. Click **Code → Codespaces → Create codespace** on this repository (or open the folder in VS Code with the Dev Containers extension).
+2. The dev container (`.devcontainer/`) builds automatically. It provides:
+   - Python 3 with everything in `requirements.txt` preinstalled (pandas, SQLAlchemy, PyMySQL, Plotly, Dash, nbformat)
+   - A MariaDB server and the `mariadb-client`
+   - VS Code extensions: Python, Pylance, SQLTools and the SQLTools MySQL/MariaDB driver
+3. Wait for the post-create step to finish (about 40 seconds). It creates the `mariadb` user and loads the **H+ Sport** database (`hplussport`) from `.devcontainer/H_Plus_Sports_MySQL.sql`.
 
-## Installing
-To use these exercise files, you must have the following installed:
-1. In Chapter 5, install suggested extensions for Python and Jupyter when prompted. In Select Kernel (Type to Choose Kernel Source), Choose Python Environments -> Python 3.11.4 (Recommended).
-2. PDF Viewer for viewing ERD.
-3. Install the HTML Preview or Open in Default Browser extensions in VS Code to open html files to view.
-4. Before starting this exercise, Create V_Orders View for Chapter 5 Dashboard by running the "Create View V_Orders.sql" file.
+### 2. Connect to the database
+A SQLTools connection named **H+ Sport** is preconfigured in `.vscode/settings.json`:
 
+| Setting  | Value       |
+|----------|-------------|
+| Server   | `127.0.0.1` |
+| Port     | `3306`      |
+| Database | `hplussport`|
+| Username | `mariadb`   |
+| Password | `mariadb`   |
+
+Open the SQLTools sidebar, connect to **H+ Sport**, then open any `.sql` file and run it. You can also use the terminal:
+```
+mysql -h 127.0.0.1 -umariadb -pmariadb hplussport
+```
+
+### 3. Chapter-specific steps
+- **Chapter 1:** open `HPlusSportERD.pdf` with a PDF viewer extension to see the database diagram.
+- **Chapter 5 (dashboard):**
+  1. Run `Chapter 5/Create View V_Orders.sql` once to create the `V_Orders` view.
+  2. Open `Dashboard.ipynb` (or `Create A Dashboard.ipynb`) and install the suggested Python and Jupyter extensions when prompted.
+  3. When asked to select a kernel, choose **Python Environments → the recommended Python 3 interpreter**.
+  4. Run the cells. The notebook connects with `mysql+pymysql://mariadb:mariadb@localhost/hplussport`.
+- To preview HTML files, install the **HTML Preview** or **Open in Default Browser** extension.
+
+### Running locally without a dev container
+Install MariaDB or MySQL and Python 3.9 or later, then:
+```
+pip install -r requirements.txt
+mysql -uroot -p -e "CREATE DATABASE hplussport; CREATE USER 'mariadb'@'%' IDENTIFIED BY 'mariadb'; GRANT ALL ON *.* TO 'mariadb'@'%';"
+mysql -umariadb -pmariadb < .devcontainer/H_Plus_Sports_MySQL.sql
+```
 
 ## Tips
 1. For Chapter 5, restart the kernel to stop the dashboard from running on port 8050.
+2. If the database is empty after the codespace starts, re-run the load manually: `mysql -h 127.0.0.1 -umariadb -pmariadb < .devcontainer/H_Plus_Sports_MySQL.sql`.
 
 ## Instructor
 Nikiya Simpson
